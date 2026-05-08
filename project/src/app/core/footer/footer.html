@@ -1,0 +1,43 @@
+<!-- footer.component.html -->
+<style>
+  .footer {
+    background: #fff;
+    border-top: 1px solid #eef0f5;
+    padding: 14px 28px;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .footer-left { display: flex; align-items: center; gap: 8px; }
+  .f-logo-icon {
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, #6c63ff, #4f46e5);
+    border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px;
+  }
+  .f-brand { font-size: 13px; font-weight: 800; color: #1e1e2d; }
+  .f-copy { font-size: 11.5px; color: #9b9bb4; font-weight: 500; margin-left: 6px; }
+  .f-links { display: flex; gap: 18px; }
+  .f-links a {
+    font-size: 11.5px; font-weight: 600; color: #9b9bb4;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .f-links a:hover { color: #6c63ff; }
+  .f-version { font-size: 11.5px; color: #b0b3c6; font-weight: 500; }
+  .f-version span { color: #6c63ff; font-weight: 700; }
+</style>
+
+<footer class="footer">
+  <div class="footer-left">
+    <div class="f-logo-icon"><i class="fa-solid fa-pills"></i></div>
+    <span class="f-brand">MediCare</span>
+    <span class="f-copy">&copy; 2024 Tous droits réservés.</span>
+  </div>
+  <div class="f-links">
+    <a href="#">Confidentialité</a>
+    <a href="#">Conditions d'utilisation</a>
+    <a href="#">Aide &amp; Support</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="f-version">Version <span>v2.4.1</span></div>
+</footer>

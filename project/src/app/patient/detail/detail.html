@@ -1,0 +1,329 @@
+<div class="min-h-screen bg-slate-50 p-6 font-sans">
+
+  <!-- Loading State -->
+
+
+  <!-- Error State -->
+
+
+  <!-- Main Content -->
+    <div class="max-w-5xl mx-auto space-y-6">
+
+      <!-- Patient Header Card -->
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+        <div class="flex items-start justify-between gap-4 flex-wrap">
+          <div class="flex items-center gap-4">
+            <!-- Avatar -->
+            <div
+              class="w-14 h-14 rounded-2xl bg-indigo-100 flex items-center justify-center text-indigo-700 font-semibold text-lg flex-shrink-0">
+              {{ initials }}
+            </div>
+            <div>
+              <h1 class="text-xl font-semibold text-slate-800">
+                {{ data.patient.first_name }} {{ data.patient.last_name }}
+              </h1>
+              <p class="text-sm text-slate-400 mt-0.5">{{ data.patient.email }}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <span
+                  class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 ring-1 ring-rose-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-400 inline-block"></span>
+                  {{ data.patient.chronic_diseases }}
+                </span>
+                <span class="text-xs text-slate-300">·</span>
+                <span class="text-xs text-slate-400">ID #{{ data.patient.id }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vital Stats -->
+          <div class="flex items-center gap-3">
+            <div class="text-center px-4 py-2 bg-slate-50 rounded-xl">
+              <p class="text-xs text-slate-400 mb-0.5">Âge</p>
+              <p class="text-lg font-semibold text-slate-700">{{ data.patient.age }}<span
+                  class="text-xs font-normal text-slate-400 ml-0.5">ans</span></p>
+            </div>
+            <div class="text-center px-4 py-2 bg-slate-50 rounded-xl">
+              <p class="text-xs text-slate-400 mb-0.5">Poids</p>
+              <p class="text-lg font-semibold text-slate-700">{{ data.patient.weight_kg }}<span
+                  class="text-xs font-normal text-slate-400 ml-0.5">kg</span></p>
+            </div>
+            <div class="text-center px-4 py-2 bg-slate-50 rounded-xl">
+              <p class="text-xs text-slate-400 mb-0.5">Taille</p>
+              <p class="text-lg font-semibold text-slate-700">{{ data.patient.height_cm }}<span
+                  class="text-xs font-normal text-slate-400 ml-0.5">cm</span></p>
+            </div>
+            <!-- <div class="text-center px-4 py-2 rounded-xl"
+              [class]="bmiLabel === 'Normal' ? 'bg-emerald-50' : 'bg-amber-50'">
+              <p class="text-xs mb-0.5" [class]="bmiLabel === 'Normal' ? 'text-emerald-500' : 'text-amber-500'">Maladie chronique</p>
+              <p class="text-lg font-semibold"
+                [class]="bmiLabel === 'Normal' ? 'text-emerald-700' : 'text-amber-700'"></p>
+              <p class="text-xs" [class]="bmiLabel === 'Normal' ? 'text-emerald-500' : 'text-amber-500'">{{ data.chronic_diseases
+                }}</p>
+            </div> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-1 bg-white border border-slate-100 rounded-xl p-1 shadow-sm w-fit">
+        <button (click)="setTab('overview')"
+          [class]="activeTab === 'overview' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'"
+          class="px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200">
+          Vue d'ensemble
+        </button>
+        <button (click)="setTab('traitements')"
+          [class]="activeTab === 'traitements' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'"
+          class="px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200">
+          Traitements
+          <span class="ml-1.5 text-xs px-1.5 py-0.5 rounded-full"
+            [class]="activeTab === 'traitements' ? 'bg-indigo-500 text-indigo-100' : 'bg-slate-100 text-slate-500'">
+            {{ data.traitements.length }}
+          </span>
+        </button>
+      </div>
+
+      <!-- TAB: Overview -->
+      @if (activeTab === 'overview') {
+
+        <!-- Treatment Status Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-3">Total</p>
+            <p class="text-3xl font-semibold text-slate-800">{{ data.statistics.total_traitements }}</p>
+            <p class="text-xs text-slate-400 mt-1">traitements</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5">
+            <p class="text-xs font-medium text-emerald-500 uppercase tracking-wider mb-3">Actifs</p>
+            <p class="text-3xl font-semibold text-emerald-600">{{ data.statistics.active_traitements }}</p>
+            <div class="mt-2 h-1 bg-emerald-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full transition-all duration-700"
+                [style.width.%]="activePercent"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-5">
+            <p class="text-xs font-medium text-blue-500 uppercase tracking-wider mb-3">Terminés</p>
+            <p class="text-3xl font-semibold text-blue-600">{{ data.statistics.completed_traitements }}</p>
+            <div class="mt-2 h-1 bg-blue-100 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-400 rounded-full transition-all duration-700"
+                [style.width.%]="completedPercent"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-amber-100 shadow-sm p-5">
+            <p class="text-xs font-medium text-amber-500 uppercase tracking-wider mb-3">À venir</p>
+            <p class="text-3xl font-semibold text-amber-600">{{ data.statistics.upcoming_traitements }}</p>
+            <div class="mt-2 h-1 bg-amber-100 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-400 rounded-full transition-all duration-700"
+                [style.width.%]="upcomingPercent"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <!-- Repas Breakdown -->
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-700">Instructions repas</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Répartition des prises</p>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center">
+                <svg class="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-4">
+              @for (repas of data.statistics.repas_breakdown; track repas.instructionRepas) {
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-sm text-slate-600">{{ repas.instructionRepas }}</span>
+                    <span class="text-sm font-semibold text-slate-800">{{ repas.count }}</span>
+                  </div>
+                  <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-teal-400 rounded-full transition-all duration-700"
+                      [style.width.%]="getRepasPercent(repas.count)"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Frequence Breakdown -->
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-700">Fréquence / jour</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Nombre de prises quotidiennes</p>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center">
+                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-4">
+              @for (freq of data.statistics.frequence_breakdown; track freq.frequence) {
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-sm text-slate-600">{{ freq.frequence }}× par jour</span>
+                    <span class="text-sm font-semibold text-slate-800">{{ freq.count }}</span>
+                  </div>
+                  <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-indigo-400 rounded-full transition-all duration-700"
+                      [style.width.%]="getFreqPercent(freq.count)"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Medicaments Summary -->
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+          <h3 class="text-sm font-semibold text-slate-700 mb-4">Résumé médicaments</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-slate-50 rounded-xl p-4">
+              <p class="text-xs text-slate-400 mb-1">Total prescrits</p>
+              <p class="text-2xl font-semibold text-slate-800">{{ data.statistics.total_medicaments }}</p>
+            </div>
+            <div class="bg-indigo-50 rounded-xl p-4">
+              <p class="text-xs text-indigo-400 mb-1">Médicaments uniques</p>
+              <p class="text-2xl font-semibold text-indigo-700">{{ data.statistics.unique_medicaments }}</p>
+            </div>
+          </div>
+
+          <!-- Status split bar -->
+          <div class="mt-5">
+            <p class="text-xs text-slate-400 mb-2">Répartition des statuts</p>
+            <div class="flex h-2.5 rounded-full overflow-hidden gap-0.5">
+              <div class="bg-emerald-400 transition-all duration-700 rounded-l-full"
+                [style.width.%]="activePercent"></div>
+              <div class="bg-blue-400 transition-all duration-700"
+                [style.width.%]="completedPercent"></div>
+              <div class="bg-amber-400 transition-all duration-700 rounded-r-full"
+                [style.width.%]="upcomingPercent"></div>
+            </div>
+            <div class="flex gap-4 mt-2">
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>Actifs {{ activePercent }}%
+              </span>
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>Terminés {{ completedPercent }}%
+              </span>
+              <span class="text-xs text-slate-500 flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>À venir {{ upcomingPercent }}%
+              </span>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- TAB: Traitements -->
+      @if (activeTab === 'traitements') {
+        <div class="space-y-4">
+          @for (t of data.traitements; track trackByTraitement($index, t)) {
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 transition-all hover:shadow-md">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-start gap-4">
+                  <!-- Med Icon -->
+                  <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                    [class]="t.status === 'active' ? 'bg-emerald-50' : t.status === 'completed' ? 'bg-blue-50' : 'bg-amber-50'">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                      [class]="t.status === 'active' ? 'text-emerald-500' : t.status === 'completed' ? 'text-blue-500' : 'text-amber-500'">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-base font-semibold text-slate-800">{{ t.medicament.name }}</p>
+                    <p class="text-sm text-slate-400 mt-0.5">{{ t.medicament.dosage_ref }} · {{ t.instruction_repas }}
+                    </p>
+                  </div>
+                </div>
+                <span class="text-xs font-medium px-3 py-1.5 rounded-full flex-shrink-0"
+                  [class]="getStatusConfig(t.status).classes">
+                  {{ getStatusConfig(t.status).label }}
+                </span>
+              </div>
+
+              <!-- Details Pills -->
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span
+                  class="inline-flex items-center gap-1.5 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  {{ t.duration_days }} jours
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {{ t.frequence_per_day }}× / jour
+                </span>
+                @if (t.date_debut) {
+                  <span
+                    class="inline-flex items-center gap-1.5 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+                    Début · {{ t.date_debut }}
+                  </span>
+                }
+                @if (t.date_fin) {
+                  <span
+                    class="inline-flex items-center gap-1.5 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+                    Fin · {{ t.date_fin }}
+                  </span>
+                }
+              </div>
+
+              <!-- Stock Section -->
+              <div class="bg-slate-50 rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <p class="text-xs font-medium text-slate-500">Stock médicament</p>
+                  <div class="flex items-center gap-2">
+                    @if (isLowStock(t.medicament)) {
+                      <span
+                        class="text-xs font-medium text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full ring-1 ring-rose-200">
+                        Stock faible
+                      </span>
+                    }
+                    <span class="text-xs font-semibold text-slate-700">
+                      {{ getStockRemaining(t.medicament) }} / {{ t.medicament.quantity_total }}
+                      {{ t.medicament.unity ?? 'unités' }}
+                    </span>
+                  </div>
+                </div>
+                <div class="h-2 bg-white rounded-full overflow-hidden border border-slate-200">
+                  <div class="h-full rounded-full transition-all duration-700"
+                    [style.width.%]="getStockPercent(t.medicament)"
+                    [class]="isLowStock(t.medicament) ? 'bg-rose-400' : 'bg-indigo-400'">
+                  </div>
+                </div>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-400">Seuil d'alerte · {{ t.medicament.quantity_limit }} unités</span>
+                  <span class="text-xs font-medium"
+                    [class]="isLowStock(t.medicament) ? 'text-rose-500' : 'text-indigo-500'">
+                    {{ getStockPercent(t.medicament) }}%
+                  </span>
+                </div>
+              </div>
+
+              @if (t.medicament.description) {
+                <p class="text-xs text-slate-400 mt-3 leading-relaxed border-t border-slate-100 pt-3">
+                  {{ t.medicament.description }}
+                </p>
+              }
+            </div>
+          }
+        </div>
+      }
+
+    </div>
+  
+</div>

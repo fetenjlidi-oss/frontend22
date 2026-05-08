@@ -1,0 +1,254 @@
+
+<div class="app-shell">
+
+  <!-- Sidenav component -->
+  <!-- <app-sidenav></app-sidenav> -->
+
+  <!-- Main wrapper -->
+  <div class="main-wrapper">
+
+    <!-- Header component -->
+    <!-- <app-header></app-header> -->
+
+    <!-- ── Page Content ── -->
+    <main class="page-content">
+
+      <!-- Title Bar -->
+      <div class="title-bar">
+        <div>
+          <h1>Bonjour, Admin 👋</h1>
+          <p>Voici un aperçu de la gestion des patients et des rappels.</p>
+        </div>
+        <button class="date-selector">
+          <i class="fa-regular fa-calendar"></i>
+          20 Mai 2024
+          <i class="fa-solid fa-chevron-down ch"></i>
+        </button>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stat-cards">
+        <div class="stat-card purple">
+          <div>
+            <div class="stat-label">Patients actifs</div>
+            <div class="stat-value">{{ patientsActifs }}</div>
+            <div class="stat-delta up"><i class="fa-solid fa-arrow-up" style="font-size:10px"></i> +12% ce mois</div>
+          </div>
+          <div class="stat-icon-wrap"><i class="fa-solid fa-user-group"></i></div>
+        </div>
+
+        <div class="stat-card green">
+          <div>
+            <div class="stat-label">Prises oubliées</div>
+            <div class="stat-value">{{ prisesOubliees }}</div>
+            <div class="stat-delta down"><i class="fa-solid fa-arrow-down" style="font-size:10px"></i> -8% ce mois</div>
+          </div>
+          <div class="stat-icon-wrap"><i class="fa-regular fa-calendar-xmark"></i></div>
+        </div>
+
+        <div class="stat-card orange">
+          <div>
+            <div class="stat-label">Rendez-vous manqués</div>
+            <div class="stat-value">{{ rdvManques }}</div>
+            <div class="stat-delta up"><i class="fa-solid fa-arrow-up" style="font-size:10px"></i> +5% ce mois</div>
+          </div>
+          <div class="stat-icon-wrap"><i class="fa-regular fa-calendar"></i></div>
+        </div>
+
+        <div class="stat-card blue">
+          <div>
+            <div class="stat-label">Taux d'adhésion</div>
+            <div class="stat-value">78%</div>
+            <div class="stat-delta up"><i class="fa-solid fa-arrow-up" style="font-size:10px"></i> +7% ce mois</div>
+          </div>
+          <div class="stat-icon-wrap"><i class="fa-solid fa-chart-bar"></i></div>
+        </div>
+      </div>
+
+      <!-- MIDDLE ROW -->
+      <div class="mid-row">
+
+        <!-- Donut -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Statistiques des oublis</span>
+            <button class="card-filter">Ce mois <i class="fa-solid fa-chevron-down" style="font-size:10px"></i></button>
+          </div>
+          <div class="donut-wrapper">
+            <div class="donut-container">
+              <svg class="donut-svg" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="75" cy="75" r="55" fill="none" stroke="#f0f2f7" stroke-width="22"/>
+                <!-- Médicaments 62% -->
+                <circle cx="75" cy="75" r="55" fill="none" stroke="#7c3aed" stroke-width="22"
+                  stroke-dasharray="214.26 131.32" stroke-dashoffset="86.4"
+                  style="transform-origin:75px 75px;transform:rotate(-90deg)"/>
+                <!-- Rendez-vous 26% -->
+                <circle cx="75" cy="75" r="55" fill="none" stroke="#22c55e" stroke-width="22"
+                  stroke-dasharray="89.85 255.73" stroke-dashoffset="-127.86"
+                  style="transform-origin:75px 75px;transform:rotate(-90deg)"/>
+                <!-- Les deux 12% -->
+                <circle cx="75" cy="75" r="55" fill="none" stroke="#f59e0b" stroke-width="22"
+                  stroke-dasharray="41.47 304.11" stroke-dashoffset="-217.71"
+                  style="transform-origin:75px 75px;transform:rotate(-90deg)"/>
+              </svg>
+              <div class="donut-label-center">
+                <div class="d-num">342</div>
+                <div class="d-sub">Total</div>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#7c3aed"></div>
+                <div class="legend-text"><span class="lt">Médicaments</span><span class="lp">62%</span></div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#22c55e"></div>
+                <div class="legend-text"><span class="lt">Rendez-vous</span><span class="lp">26%</span></div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#f59e0b"></div>
+                <div class="legend-text"><span class="lt">Les deux</span><span class="lp">12%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Patients ayant oublié -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Patients ayant oublié récemment</span>
+            <a class="card-link" href="#">Voir tout</a>
+          </div>
+          <div class="patient-list">
+            <div class="patient-item" *ngFor="let patient of patients ">
+              <div class="p-avatar av-rose"></div>
+              <div class="p-info"><div class="p-name">{{ patient.first_name }} {{ patient.last_name }}</div><div class="p-sub">A oublié 3 prises</div></div>
+              <span class="p-when today">Aujourd'hui</span>
+              <span class="p-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+            </div>
+      
+          </div>
+        </div>
+
+        <!-- Catégories d'oubli -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Catégories d'oubli</span>
+            <a class="card-link" href="#">Voir tout</a>
+          </div>
+          <div class="cat-list">
+            <div class="cat-item">
+              <div class="cat-icon antibio"><i class="fa-solid fa-capsules"></i></div>
+              <span class="cat-name">Antibiotiques</span>
+              <span class="cat-pct">28%</span>
+              <span class="cat-trend up"><i class="fa-solid fa-arrow-up"></i></span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon antihyp"><i class="fa-solid fa-heart-pulse"></i></div>
+              <span class="cat-name">Antihypertenseurs</span>
+              <span class="cat-pct">22%</span>
+              <span class="cat-trend down"><i class="fa-solid fa-arrow-down"></i></span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon antidiab"><i class="fa-solid fa-droplet"></i></div>
+              <span class="cat-name">Antidiabétiques</span>
+              <span class="cat-pct">18%</span>
+              <span class="cat-trend up"><i class="fa-solid fa-arrow-up"></i></span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon vitamins"><i class="fa-solid fa-leaf"></i></div>
+              <span class="cat-name">Vitamines &amp; Compléments</span>
+              <span class="cat-pct">15%</span>
+              <span class="cat-trend down"><i class="fa-solid fa-arrow-down"></i></span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-icon autres"><i class="fa-solid fa-circle"></i></div>
+              <span class="cat-name">Autres</span>
+              <span class="cat-pct">17%</span>
+              <span class="cat-trend flat">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="bottom-row">
+
+        <!-- Table rappels -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Rappels à venir aujourd'hui</span>
+            <a class="card-link" href="#">Voir tout</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Médicament / Rendez-vous</th>
+                  <th>Heure</th>
+                  <th>Type</th>
+                  <th>Statut</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+          
+            <tr *ngFor="let patient of patients">
+  <!-- Name + Avatar -->
+  <td>
+    <div class="td-patient">
+      <div class="p-avatar av-rose" style="width:32px;height:32px;font-size:11px">
+        {{ patient.first_name }}{{ patient.last_name }}
+      </div>      <span class="td-p-name">{{ patient.first_name }} {{ patient.last_name }}</span>
+    </div>
+  </td>
+
+  <!-- Age -->
+  <td>{{ patient.age }} ans</td>
+
+  <!-- Weight / Height -->
+  <td>{{ patient.weight }} kg / {{ patient.height }} cm</td>
+
+  <!-- Chronic diseases badge -->
+  <td>
+    <span *ngIf="patient.chronic_diseases; else healthy" class="badge-type badge-med">
+      {{ patient.chronic_diseases }}
+    </span>
+    <ng-template #healthy>
+      <span class="badge-type badge-avenir">Aucune</span>
+    </ng-template>
+  </td>
+
+  <!-- Status -->
+  <td><span class="badge-type badge-avenir">À venir</span></td>
+
+  <!-- Action -->
+  <td><button class="btn-voir">Voir</button></td>
+</tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Actions rapides -->
+        <div class="card">
+          <div class="card-header" style="margin-bottom:14px">
+            <span class="card-title">Actions rapides</span>
+          </div>
+          <div class="actions-inner">
+            <button class="action-btn a-purple"><i class="fa-solid fa-plus"></i> Ajouter un patient</button>
+            <button class="action-btn a-green"><i class="fa-solid fa-plus"></i> Ajouter un médicament</button>
+            <button class="action-btn a-orange"><i class="fa-solid fa-plus"></i> Créer un rappel</button>
+            <button class="action-btn a-blue"><i class="fa-solid fa-plus"></i> Planifier un rendez-vous</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer component -->
+    <!-- <app-footer></app-footer> -->
+
+  </div><!-- end main-wrapper -->
+</div><!-- end app-shell -->
